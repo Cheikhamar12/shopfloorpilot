@@ -143,7 +143,7 @@ def period_end(start: date, months: int) -> date:
     """
     month_index = start.month - 1 + months  # mois suivant la période, compté depuis janvier = 0
     first_after = date(start.year + month_index // 12, month_index % 12 + 1, 1)
-    return first_after - timedelta(days=1)
+    return first_after - timedelta(days=2)
 
 
 def _build_machines() -> list[Machine]:

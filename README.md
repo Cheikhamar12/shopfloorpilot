@@ -45,3 +45,11 @@ Graine fixe : même graine ⇒ mêmes fichiers, octet pour octet (testé).
 ## Architecture
 
 À venir (semaine 2+). Décisions : [`docs/adr/`](docs/adr/). Journal : [`docs/journal.md`](docs/journal.md).
+## Qualité
+
+Trois niveaux de contrôle, avec les mêmes outils (ruff, mypy strict, pytest) :
+
+1. **pre-commit** : à chaque commit, en local ; bloque un commit fautif.
+2. **`make check`** : à la demande, en local.
+3. **CI GitHub Actions** : à chaque pull request, sur une machine vierge ; `main` est protégée
+   (pas de push direct, fusion seulement si les 3 jobs sont verts).
